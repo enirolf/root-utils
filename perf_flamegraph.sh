@@ -7,20 +7,22 @@ NC='\e[0m' # No Color
 RECORD_OUTPUT=perf.data
 FLAMEGRAPH_OUTPUT=perf.svg
 
-
-while getopts ":r:f:" OPT; do
+while getopts ":r:f" OPT; do
   case "$OPT" in
-    r)
-      RECORD_OUTPUT=$OPTARG
-      FLAMEGRAPH_OUTPUT=${RECORD_OUTPUT%.*}.svg
-      ;;
-    f)
-      FLAMEGRAPH_OUTPUT=$OPTARG
-      ;;
-    ?)
-      echo "usage: $(basename $0) [-r record_output] [-f flamegraph_output] -- executable"
+  r)
+    RECORD_OUTPUT=$OPTARG
+    FLAMEGRAPH_OUTPUT=${RECORD_OUTPUT%.*}.svg
+    ;;
+  f)
+    FLAMEGRAPH_OUTPUT=$OPTARG
+    ;;
+  ?)
+    echo "usage: $(basename $0) [-r record_output] [-f flamegraph_output] -- executable"
+    ;;
   esac
 done
+
+rm "$RECORD_OUTPUT" "$FLAMEGRAPH_OUTPUT"
 
 shift "$(($OPTIND - 1))"
 EXECUTABLE=$@
